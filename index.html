@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PromptFrame - Offline Prompt Builder</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <canvas id="motionField" aria-hidden="true"></canvas>
+
+    <header class="topbar">
+      <a class="wordmark" href="#app" aria-label="PromptFrame home">promptframe</a>
+      <nav class="navlinks" aria-label="Sections">
+        <a href="#builder">Builder</a>
+        <a href="#drafts">Drafts</a>
+        <a href="#coach">Coach</a>
+      </nav>
+      <div class="toolbar">
+        <button class="icon-button" id="soundToggle" type="button" aria-label="Sound on">sound</button>
+        <button class="language-switch" id="languageSwitch" type="button" aria-label="Switch language">
+          <span>ES</span>
+          <span class="switch-dot"></span>
+          <span>EN</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="app" class="shell">
+      <section class="intro-panel reveal">
+        <div class="intro-copy">
+          <p class="eyebrow" data-i18n="eyebrow">Idea suelta -> prompt claro</p>
+          <h1 data-i18n="headline">Convierte una idea borrosa en una instruccion lista para usar.</h1>
+          <p data-i18n="subhead">
+            Escribe lo que quieres lograr y PromptFrame ordena objetivo, contexto, limites y formato.
+          </p>
+        </div>
+        <div class="prompt-visual" aria-hidden="true">
+          <div class="paper-card card-one">
+            <span>idea</span>
+            <strong>app para estudiar mejor</strong>
+          </div>
+          <div class="paper-card card-two">
+            <span>frame</span>
+            <strong>goal + context + output</strong>
+          </div>
+          <div class="paper-card card-three">
+            <span>result</span>
+            <strong>prompt listo</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="builder" class="workspace">
+        <form class="builder-card reveal" id="promptForm">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow" data-i18n="builderEyebrow">Builder</p>
+              <h2 data-i18n="builderTitle">Dale forma a tu prompt</h2>
+            </div>
+            <output class="score-pill" id="scoreOutput" for="idea audience context format limits">0%</output>
+          </div>
+
+          <label class="field">
+            <span data-i18n="ideaLabel">Que quieres lograr?</span>
+            <textarea id="idea" rows="4" data-i18n-placeholder="ideaPlaceholder" placeholder="Ejemplo: quiero que una IA me ayude a crear una rutina para aprender JavaScript sin aburrirme."></textarea>
+          </label>
+
+          <div class="field-grid">
+            <label class="field">
+              <span data-i18n="audienceLabel">Para quien es?</span>
+              <input id="audience" type="text" data-i18n-placeholder="audiencePlaceholder" placeholder="Estudiantes, clientes, yo mismo..." />
+            </label>
+            <label class="field">
+              <span data-i18n="formatLabel">Formato esperado</span>
+              <select id="format">
+                <option value="plan">Plan paso a paso</option>
+                <option value="checklist">Checklist</option>
+                <option value="table">Tabla comparativa</option>
+                <option value="code">Codigo o estructura tecnica</option>
+                <option value="creative">Idea creativa</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span data-i18n="contextLabel">Contexto util</span>
+            <textarea id="context" rows="3" data-i18n-placeholder="contextPlaceholder" placeholder="Datos, herramientas, nivel, estilo, problema real, restricciones de tiempo..."></textarea>
+          </label>
+
+          <label class="field">
+            <span data-i18n="limitsLabel">Limites o reglas</span>
+            <input id="limits" type="text" data-i18n-placeholder="limitsPlaceholder" placeholder="Sin tecnicismos, maximo 10 pasos, lenguaje casual..." />
+          </label>
+
+          <fieldset class="tone-group">
+            <legend data-i18n="toneLegend">Tono</legend>
+            <label><input type="radio" name="tone" value="claro y directo" checked /> <span data-i18n="toneClear">Claro</span></label>
+            <label><input type="radio" name="tone" value="amigable y motivador" /> <span data-i18n="toneFriendly">Amigable</span></label>
+            <label><input type="radio" name="tone" value="profesional y preciso" /> <span data-i18n="tonePro">Pro</span></label>
+            <label><input type="radio" name="tone" value="creativo y visual" /> <span data-i18n="toneCreative">Creativo</span></label>
+          </fieldset>
+
+          <div class="action-row">
+            <button class="primary-action" type="submit" data-i18n="generateButton">Generar prompt</button>
+            <button class="secondary-action" id="clearButton" type="button" data-i18n="clearButton">Limpiar</button>
+          </div>
+        </form>
+
+        <aside class="output-card reveal" aria-live="polite">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow" data-i18n="outputEyebrow">Salida</p>
+              <h2 data-i18n="outputTitle">Prompt listo</h2>
+            </div>
+            <span class="status-dot" id="statusDot"></span>
+          </div>
+
+          <pre id="promptOutput">Completa el formulario y genera tu primer prompt.</pre>
+
+          <div class="action-row compact">
+            <button class="secondary-action" id="copyButton" type="button" data-i18n="copyButton">Copiar</button>
+            <button class="secondary-action" id="saveButton" type="button" data-i18n="saveButton">Guardar draft</button>
+            <button class="secondary-action" id="exportButton" type="button" data-i18n="exportButton">Exportar .md</button>
+          </div>
+        </aside>
+      </section>
+
+      <section class="lower-grid">
+        <article id="coach" class="coach-card reveal">
+          <p class="eyebrow" data-i18n="coachEyebrow">Coach</p>
+          <h2 data-i18n="coachTitle">Preguntas para hacerlo mas fuerte</h2>
+          <ul id="coachList"></ul>
+        </article>
+
+        <article id="drafts" class="drafts-card reveal">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow" data-i18n="draftsEyebrow">Drafts</p>
+              <h2 data-i18n="draftsTitle">Guardados en este navegador</h2>
+            </div>
+            <button class="secondary-action small" id="clearDraftsButton" type="button" data-i18n="clearDrafts">Borrar</button>
+          </div>
+          <div id="draftList" class="draft-list"></div>
+        </article>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="src/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "promptframe",
+  "version": "1.0.0",
+  "description": "Offline prompt builder for turning rough ideas into clear AI instructions.",
+  "private": true,
+  "scripts": {
+    "check": "node --check src/app.js",
+    "serve": "python -m http.server 5297"
+  }
+}
