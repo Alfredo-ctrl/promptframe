@@ -1,38 +1,15 @@
-<!-- portfolio:start -->
 <p align="center">
-  <img src="assets/readme-hero.svg" alt="PromptFrame banner" width="100%" />
+  <img src="assets/readme-hero.svg" alt="PromptFrame Specification Workbench Architectural Banner" width="100%" />
 </p>
 
-<h1 align="center">PromptFrame</h1>
-
-<p align="center"><strong>An offline prompt builder that turns rough thoughts into clear AI instructions.</strong></p>
-
 <p align="center">
-<img alt="focus: prompting" src="https://img.shields.io/badge/focus-prompting-7ddfc2?style=for-the-badge&labelColor=151515" />
-  <img alt="mode: offline" src="https://img.shields.io/badge/mode-offline-7ddfc2?style=for-the-badge&labelColor=151515" />
-  <img alt="storage: local drafts" src="https://img.shields.io/badge/storage-local%20drafts-7ddfc2?style=for-the-badge&labelColor=151515" />
+  <img src="https://img.shields.io/badge/DOMAIN-PROMPT%20ENGINEERING-0F172A?style=flat-square&labelColor=05080F&color=0284C7" alt="DOMAIN: PROMPT ENGINEERING" />
+  <img src="https://img.shields.io/badge/OUTPUT-STRUCTURED%20SCHEMAS-0F172A?style=flat-square&labelColor=05080F&color=1E293B" alt="OUTPUT: STRUCTURED SCHEMAS" />
+  <img src="https://img.shields.io/badge/MODE-OFFLINE-FIRST-0F172A?style=flat-square&labelColor=05080F&color=1E293B" alt="MODE: OFFLINE-FIRST" />
+  <img src="https://img.shields.io/badge/STACK-VANILLA%20JS-0F172A?style=flat-square&labelColor=05080F&color=1E293B" alt="STACK: VANILLA JS" />
 </p>
-
-## Frame Identity
-
-PromptFrame feels like a structured writing table: idea, audience, context, limits, tone, and output all get framed clearly.
-
-## Why It Helps
-
-Most weak AI results start with vague instructions. This tool makes the request sharper before the user sends it anywhere.
-
-## Run
-
-Open `index.html` or run `npm run serve`.
-
-## Portfolio Note
-
-This repository has its own visual identity inside the portfolio. The goal is that every project feels like a different product, not another copy of the same template.
-<!-- portfolio:end -->
 
 ---
-
-## Existing Project Notes
 
 # PromptFrame
 
