@@ -7,17 +7,14 @@
     <link rel="stylesheet" href="src/styles.css" />
   </head>
   <body>
-    <canvas id="motionField" aria-hidden="true"></canvas>
-
     <header class="topbar">
       <a class="wordmark" href="#app" aria-label="PromptFrame home">promptframe</a>
       <nav class="navlinks" aria-label="Sections">
         <a href="#builder">Builder</a>
         <a href="#drafts">Drafts</a>
-        <a href="#coach">Coach</a>
+        <a href="#coach" data-i18n="navQuestions">Preguntas</a>
       </nav>
       <div class="toolbar">
-        <button class="icon-button" id="soundToggle" type="button" aria-label="Sound on">sound</button>
         <button class="language-switch" id="languageSwitch" type="button" aria-label="Switch language">
           <span>ES</span>
           <span class="switch-dot"></span>
@@ -58,7 +55,10 @@
               <p class="eyebrow" data-i18n="builderEyebrow">Builder</p>
               <h2 data-i18n="builderTitle">Dale forma a tu prompt</h2>
             </div>
-            <output class="score-pill" id="scoreOutput" for="idea audience context format limits">0%</output>
+            <div class="fields-box">
+              <p class="fields-count" id="fieldsCount">0/5 campos</p>
+              <ul class="fields-list" id="fieldsList"></ul>
+            </div>
           </div>
 
           <label class="field">
@@ -128,8 +128,8 @@
 
       <section class="lower-grid">
         <article id="coach" class="coach-card reveal">
-          <p class="eyebrow" data-i18n="coachEyebrow">Coach</p>
-          <h2 data-i18n="coachTitle">Preguntas para hacerlo mas fuerte</h2>
+          <p class="eyebrow" data-i18n="questionsEyebrow">Preguntas</p>
+          <h2 data-i18n="questionsTitle">Preguntas para hacerlo mas fuerte</h2>
           <ul id="coachList"></ul>
         </article>
 
@@ -147,6 +147,6 @@
     </main>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="src/app.js"></script>
+    <script type="module" src="src/app.js"></script>
   </body>
 </html>

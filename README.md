@@ -1,45 +1,40 @@
-<p align="center">
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/DOMAIN-PROMPT%20ENGINEERING-0F172A?style=flat-square&labelColor=05080F&color=0284C7" alt="DOMAIN: PROMPT ENGINEERING" />
-  <img src="https://img.shields.io/badge/OUTPUT-STRUCTURED%20SCHEMAS-0F172A?style=flat-square&labelColor=05080F&color=1E293B" alt="OUTPUT: STRUCTURED SCHEMAS" />
-  <img src="https://img.shields.io/badge/MODE-OFFLINE-FIRST-0F172A?style=flat-square&labelColor=05080F&color=1E293B" alt="MODE: OFFLINE-FIRST" />
-  <img src="https://img.shields.io/badge/STACK-VANILLA%20JS-0F172A?style=flat-square&labelColor=05080F&color=1E293B" alt="STACK: VANILLA JS" />
-</p>
-
----
-
 # PromptFrame
 
-PromptFrame is a small offline web tool that turns messy ideas into structured AI prompts.
+PromptFrame es una página que me ayuda a armar prompts claros sin pelearme con el texto en blanco. Le escribo la idea suelta y me devuelve un prompt ordenado: objetivo, audiencia, contexto, límites, formato y tono.
 
-It is made for students, builders, designers, and developers who know what they want but need a clearer way to ask for it.
+No genera nada por sí sola: solo rellena la plantilla con lo que yo escribo. Si un campo está vacío, el prompt sale con un hueco claro en vez de inventar algo.
 
-## Features
+## Qué hace
 
-- Prompt generator with goal, audience, context, format, tone, and limits.
-- Live quality score based on prompt completeness.
-- Follow-up questions when the idea still needs detail.
-- Local draft history in the browser.
-- Copy and Markdown export.
-- Spanish and English interface.
-- Optional tiny sound feedback.
+- Arma el prompt con los campos que lleno: idea, audiencia, contexto, límites, formato y tono.
+- Muestra cuántos campos llevo completados (x/5) con una checklist visible.
+- Sugiere preguntas concretas cuando falta contexto, distintas según el formato elegido: plan, checklist, tabla, código o creativo.
+- Guarda drafts en el navegador y los deja cargar de nuevo.
+- Exporta el prompt a un archivo .md.
+- Interfaz en español e inglés.
 
-## Run
+## Cómo correrlo
 
-Open `index.html` directly, or run:
+Corro:
 
 ```bash
+npm run check
 npm run serve
 ```
 
-Then visit:
+y visito `http://127.0.0.1:5297`.
 
-```text
-http://127.0.0.1:5297
+(La página usa módulos ES, así que hay que servirla por HTTP; abrir
+`index.html` directo no funciona.)
+
+## Tests
+
+Están en `tests/` y se corren con:
+
+```bash
+npm test
 ```
 
-## Why it helps
+## Autor
 
-Most bad AI results start with vague instructions. PromptFrame gives the user a simple frame for better prompts without needing an account, API key, or internet connection.
+Alfredo Ramos Olivan

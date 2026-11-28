@@ -2,9 +2,13 @@
   "name": "promptframe",
   "version": "1.0.0",
   "description": "Offline prompt builder for turning rough ideas into clear AI instructions.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Alfredo Ramos Olivan",
   "private": true,
   "scripts": {
-    "check": "node --check src/app.js",
-    "serve": "python -m http.server 5297"
+    "check": "node --check src/app.js && node --check src/i18n.js && node --check src/prompt-core.js",
+    "serve": "python -m http.server 5297",
+    "test": "node --test"
   }
 }
